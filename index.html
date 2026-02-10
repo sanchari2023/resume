@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanchari Ghatak | AI/ML & Frontend Specialist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* (All CSS remains exactly the same — no changes to design) */
+        :root {
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+            --slate-700: #334155;
+            --slate-600: #475569;
+            --slate-500: #64748b;
+            --slate-400: #94a3b8;
+            --blue-600: #2563eb;
+            --blue-500: #3b82f6;
+            --blue-100: #dbeafe;
+            --border: #e2e8f0;
+            --bg-light: #f8fafc;
+            --bg-section: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.05);
+            --radius: 8px;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--slate-800);
+            background: linear-gradient(135deg, #f5f7fa 0%, #f8fafc 100%);
+            line-height: 1.6;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container { 
+            max-width: 900px; 
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            padding: 40px;
+            position: relative;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--blue-600), #7c3aed);
+        }
+
+        header {
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            position: relative;
+        }
+
+        h1 { 
+            font-size: 2.8rem; 
+            font-weight: 800; 
+            letter-spacing: -0.02em; 
+            color: var(--slate-900);
+            line-height: 1.1;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--slate-900) 0%, var(--blue-600) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--blue-600);
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            background: var(--blue-100);
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .contact-grid { 
+            text-align: right; 
+            font-size: 0.95rem; 
+            color: var(--slate-700);
+            line-height: 1.8;
+        }
+        
+        .contact-grid p {
+            margin-bottom: 4px;
+        }
+        
+        .contact-grid a { 
+            color: var(--blue-600); 
+            text-decoration: none;
+            transition: all 0.2s ease;
+            position: relative;
+            padding-bottom: 2px;
+        }
+        
+        .contact-grid a:hover {
+            color: var(--blue-500);
+        }
+        
+        .contact-grid a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--blue-500);
+            transition: width 0.3s ease;
+        }
+        
+        .contact-grid a:hover::after {
+            width: 100%;
+        }
+
+        section { 
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        h2 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--slate-500);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            position: relative;
+            font-weight: 600;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--blue-600), #7c3aed);
+            border-radius: 2px;
+        }
+
+        .exp-item { 
+            margin-bottom: 28px;
+            padding: 20px;
+            border-radius: var(--radius);
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .exp-item:hover {
+            background: var(--bg-light);
+            border-color: var(--border);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .company-name { 
+            color: var(--blue-600);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--slate-500);
+            background: var(--bg-light);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+
+        .role { 
+            font-style: italic; 
+            font-size: 0.95rem; 
+            margin-bottom: 12px; 
+            display: block; 
+            color: var(--slate-700);
+            font-weight: 500;
+        }
+
+        ul { 
+            list-style-type: none; 
+            padding-left: 0; 
+        }
+
+        li {
+            font-size: 0.95rem;
+            color: var(--slate-700);
+            margin-bottom: 8px;
+            padding-left: 24px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--blue-600);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .skills-container { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, var(--bg-light) 0%, #f1f5f9 100%);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 500;
+            color: var(--slate-700);
+            transition: all 0.2s ease;
+            border-left: 3px solid var(--blue-600);
+        }
+        
+        .skill-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px var(--shadow);
+            background: white;
+            border-color: var(--blue-500);
+        }
+
+        .skill-category { 
+            font-weight: 700; 
+            font-size: 0.95rem; 
+            margin-top: 20px; 
+            margin-bottom: 12px; 
+            color: var(--slate-800);
+            display: flex;
+            align-items: center;
+        }
+        
+        .skill-category::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--blue-600);
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        @media print {
+            body { 
+                padding: 0; 
+                background: white;
+            }
+            .container { 
+                max-width: 100%; 
+                box-shadow: none;
+                padding: 20px;
+            }
+            @page { 
+                margin: 1.5cm; 
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 15px;
+            }
+            
+            .container {
+                padding: 25px;
+            }
+            
+            header { 
+                flex-direction: column; 
+                align-items: flex-start; 
+                gap: 20px; 
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .contact-grid { 
+                text-align: left; 
+            }
+            
+            .exp-header {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .date {
+                align-self: flex-start;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .skills-container {
+                gap: 8px;
+            }
+            
+            .skill-tag {
+                padding: 5px 10px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div>
+                <h1>Sanchari Ghatak</h1>
+                <p class="subtitle">AI/ML & Frontend Specialist</p>
+            </div>
+            <div class="contact-grid">
+                <p>📍 Jhargram, West Bengal, India</p>
+                <p><a href="tel:+918250698311">📞 +91-8250698311</a></p>
+                <p><a href="mailto:sanjhghatak18@gmail.com">✉️ sanjhghatak18@gmail.com</a></p>
+                <p><a href="https://www.linkedin.com/in/sanchari-ghatak/" target="_blank">🔗 LinkedIn</a></p>
+            </div>
+        </header>
+
+        <section>
+            <h2>Professional Summary</h2>
+            <div class="exp-item" style="border:none; padding:0;">
+                <p style="color: var(--slate-700); font-size: 1rem; line-height: 1.7;">
+                    Software Engineer with experience in frontend development, data analysis, and AI/ML data annotation. Skilled in building responsive web applications using React.js and Node.js, performing data analysis using Python & SQL, and supporting machine learning workflows through high-quality dataset preparation. Passionate about AI/ML and continuously learning modern technologies to contribute to impactful, data-driven projects.
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Technical Skills</h2>
+            
+            <div class="skill-category">AI/ML Tools</div>
+            <div class="skills-container">
+                <span class="skill-tag">Data Annotation</span>
+                <span class="skill-tag">Image Annotation</span>
+                <span class="skill-tag">Labelme</span>
+                <span class="skill-tag">Dataset Preparation</span>
+            </div>
+
+            <div class="skill-category">Programming & Development</div>
+            <div class="skills-container">
+                <span class="skill-tag">React.js</span>
+                <span class="skill-tag">Node.js</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">SQL</span>
+            </div>
+
+            <div class="skill-category">Data & Analytics</div>
+            <div class="skills-container">
+                <span class="skill-tag">Data Analysis</span>
+                <span class="skill-tag">Data Cleaning</span>
+                <span class="skill-tag">ETL</span>
+                <span class="skill-tag">Power BI</span>
+                <span class="skill-tag">Machine Learning Basics</span>
+            </div>
+
+            <div class="skill-category">Tools & Platforms</div>
+            <div class="skills-container">
+                <span class="skill-tag">Figma</span>
+                <span class="skill-tag">Draw.io</span>
+                <span class="skill-tag">Lucidchart</span>
+                <span class="skill-tag">Git</span>
+            </div>
+        </section>
+
+        <section>
+            <h2>Work Experience</h2>
+            <div class="exp-item">
+                <div class="exp-header">
+                    <span class="company-name">Maven AI Technologies Pvt. Ltd. (Remote)</span>
+                    <span class="date">Oct 2025 – Present</span>
+                </div>
+                <span class="role">Image Annotator Intern</span>
+                <ul>
+                    <li>Perform image data annotation for computer vision and machine learning models.</li>
+                    <li>Label and organize datasets to improve model training accuracy.</li>
+                    <li>Collaborate with ML engineers to maintain high-quality datasets.</li>
+                    <li>Follow annotation guidelines and QA processes.</li>
+                </ul>
+            </div>
+
+            <div class="exp-item">
+                <div class="exp-header">
+                    <span class="company-name">AIFinverse</span>
+                    <span class="date">2025 – Present</span>
+                </div>
+                <span class="role">Freelance Frontend Developer</span>
+                <ul>
+                    <li>Developed a React (Vite) based responsive website.</li>
+                    <li>Integrated frontend with backend APIs.</li>
+                    <li>Optimized performance and user experience.</li>
+                </ul>
+            </div>
+
+            <div class="exp-item">
+                <div class="exp-header">
+                    <span class="company-name">Purpuligo Technology, Jhargram</span>
+                    <span class="date">Jan 2022 – Present</span>
+                </div>
+                <span class="role">Software Engineer</span>
+                <ul>
+                    <li>Developed full-stack applications using React.js and Node.js.</li>
+                    <li>Performed data analysis and ETL processes using Python and SQL.</li>
+                    <li>Built interactive dashboards in Power BI.</li>
+                    <li>Worked on Hyperledger Fabric blockchain research.</li>
+                    <li>Designed system architecture and supported smart contract integration.</li>
+                </ul>
+            </div>
+
+            <div class="exp-item">
+                <div class="exp-header">
+                    <span class="company-name">Purpuligo Technology</span>
+                    <span class="date">Aug 2020 – Dec 2021</span>
+                </div>
+                <span class="role">Data Analyst Intern</span>
+                <ul>
+                    <li>Assisted in developing the TutorsDen application.</li>
+                    <li>Performed data transformation and data movement tasks.</li>
+                    <li>Wrote SQL queries for data manipulation and reporting.</li>
+                    <li>Supported backend data processing using Python.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Projects</h2>
+            <div class="exp-item">
+                <div class="exp-header">
+                    <span class="company-name">Building Crack Detection using YOLOv8</span>
+                    <span class="date">June 2025</span>
+                </div>
+                <ul>
+                    <li>Annotated images using Labelme and tested predictions using Python and YOLOv8.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Research Experience</h2>
+            <div class="exp-item">
+                <div class="exp-header">
+                    <span class="company-name">GCELT, Kolkata</span>
+                    <span class="date">Aug 2018 – Mar 2020</span>
+                </div>
+                <span class="role">Research Assistant</span>
+                <ul>
+                    <li>Conducted satellite image analysis using MATLAB and applied cellular automata theory.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Education</h2>
+            <div class="exp-item">
+                <div class="exp-header">
+                    <span class="company-name">M.Tech in Multimedia and Software Systems</span>
+                    <span class="date">2018</span>
+                </div>
+                <ul>
+                    <li>Graduated in 2018 with specialization in multimedia systems and software engineering.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Languages</h2>
+            <div class="skills-container">
+                <span class="skill-tag">Bengali (Native)</span>
+                <span class="skill-tag">Hindi (Fluent)</span>
+                <span class="skill-tag">English (Professional)</span>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>
